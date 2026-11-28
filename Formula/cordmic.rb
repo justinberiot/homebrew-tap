@@ -1,5 +1,5 @@
 class Cordmic < Formula
-  desc "Menu bar indicator, global shortcut and CLI for Discord's microphone mute"
+  desc "Mute Discord from a global shortcut, and while dictating with Hex"
   homepage "https://github.com/justinberiot/cordmic"
   # The repository is private, so Homebrew clones it with your git credentials
   # (SSH key or credential helper) instead of downloading a release tarball.
