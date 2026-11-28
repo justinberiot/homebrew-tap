@@ -1,10 +1,14 @@
 class Cordmic < Formula
   desc "Mute Discord from a global shortcut, and while dictating with Hex"
   homepage "https://github.com/justinberiot/cordmic"
-  # The repository is private, so Homebrew clones it with your git credentials
-  # (SSH key or credential helper) instead of downloading a release tarball.
-  url "git@github.com:justinberiot/cordmic.git", tag: "v0.1.0", using: :git
-  version "0.1.0"
+  # The repository is private, so Homebrew clones it with your SSH key instead
+  # of downloading a release tarball. `revision` pins the tag's commit.
+  url "git@github.com:justinberiot/cordmic.git",
+      tag:      "v0.2.0",
+      revision: "dde724d38df1f267a69594ee42a92174c908e572",
+      using:    :git
+  version "0.2.0"
+  license "MIT"
   head "git@github.com:justinberiot/cordmic.git", branch: "main", using: :git
 
   depends_on "rust" => :build
