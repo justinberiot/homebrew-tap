@@ -11,12 +11,14 @@ class Cordmic < Formula
   depends_on :macos
 
   def install
-    # Builds both binaries into an ad-hoc signed Cordmic.app. Homebrew cannot
+    # Builds both binaries into Cordmic.app, signed with "Cordmic Self-Signed"
+    # if create-signing-identity.sh created it, else ad-hoc. Homebrew cannot
     # write to ~/Applications, so the app stays in the keg; see caveats.
     system "./scripts/build-app.sh"
     prefix.install "target/release/Cordmic.app"
     bin.install_symlink prefix/"Cordmic.app/Contents/MacOS/cordmic"
     bin.install_symlink prefix/"Cordmic.app/Contents/MacOS/cordmic-menubar"
+    prefix.install "scripts/create-signing-identity.sh"
   end
 
   def caveats
@@ -28,9 +30,9 @@ class Cordmic < Formula
       Discord and starts Cordmic now and at each login.
 
       After `brew upgrade cordmic`, Cordmic restarts on the new build by
-      itself within a few seconds. macOS may then ask again for Keychain
-      access, because every local build has a new ad-hoc signature.
-      Choose "Always Allow".
+      itself within a few seconds. To stop macOS asking again for Keychain
+      access after each upgrade, create a stable signing identity once:
+        #{opt_prefix}/create-signing-identity.sh
     EOS
   end
 
